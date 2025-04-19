@@ -18,7 +18,7 @@ interface RenderComponents {
   afterBody: QuartzComponent[]
   left: QuartzComponent[]
   right: QuartzComponent[]
-  footer: QuartzComponent
+  footer?: QuartzComponent
 }
 
 const headerRegex = new RegExp(/h[1-6]/)
@@ -260,7 +260,7 @@ export function renderPage(
               </div>
             </div>
             {RightComponent}
-            <Footer {...componentData} />
+            {Footer ? <Footer {...componentData} /> : null}
           </Body>
         </div>
       </body>

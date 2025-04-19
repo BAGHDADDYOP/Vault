@@ -30,7 +30,9 @@ function getComponentResources(ctx: BuildCtx): ComponentResources {
   for (const emitter of ctx.cfg.plugins.emitters) {
     const components = emitter.getQuartzComponents?.(ctx) ?? []
     for (const component of components) {
-      allComponents.add(component)
+      if (component) {
+        allComponents.add(component)
+      }
     }
   }
 
@@ -47,6 +49,7 @@ function getComponentResources(ctx: BuildCtx): ComponentResources {
   }
 
   for (const component of allComponents) {
+    if (!component) continue
     const { css, beforeDOMLoaded, afterDOMLoaded } = component
     const normalizedCss = normalizeResource(css)
     const normalizedBeforeDOMLoaded = normalizeResource(beforeDOMLoaded)

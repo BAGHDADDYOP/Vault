@@ -1,0 +1,64 @@
+:root {
+  --bg-animation-color: rgba(0, 0, 0, 0.02);
+}
+
+:root[saved-theme="dark"] {
+  --bg-animation-color: rgba(255, 255, 255, 0.02);
+}
+
+body {
+  position: relative;
+  overflow-x: hidden;
+  
+  &::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+      linear-gradient(45deg, var(--bg-animation-color) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--bg-animation-color) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--bg-animation-color) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--bg-animation-color) 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    animation: backgroundMove 20s linear infinite;
+    z-index: -1;
+    opacity: 0.5;
+  }
+}
+
+@keyframes backgroundMove {
+  0% {
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  }
+  100% {
+    background-position: 20px 0, 20px 10px, 30px -10px, 10px 0px;
+  }
+}
+
+:root[saved-theme="dark"] {
+  h1, h2, h3, h4, h5, h6, p, li, a, span {
+    color: var(--dark);
+    text-shadow: 
+      0 0 5px rgba(255, 255, 255, 0.5),
+      0 0 10px rgba(255, 255, 255, 0.3),
+      0 0 15px rgba(255, 255, 255, 0.2);
+  }
+
+  a:hover {
+    text-shadow: 
+      0 0 8px rgba(255, 255, 255, 0.7),
+      0 0 15px rgba(255, 255, 255, 0.5),
+      0 0 20px rgba(255, 255, 255, 0.3);
+  }
+
+  .text-highlight {
+    text-shadow: 
+      0 0 8px rgba(255, 255, 255, 0.8),
+      0 0 15px rgba(255, 255, 255, 0.6),
+      0 0 20px rgba(255, 255, 255, 0.4);
+  }
+} 

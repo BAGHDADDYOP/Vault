@@ -27,3 +27,8 @@ export type QuartzComponent = ComponentType<QuartzComponentProps> & {
 export type QuartzComponentConstructor<Options extends object | undefined = undefined> = (
   opts: Options,
 ) => QuartzComponent
+
+export interface Component {
+  (): JSX.Element
+  css?: string
+}
